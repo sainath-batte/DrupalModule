@@ -1,0 +1,34 @@
+salesforce_integration.settings:
+  type: config_object
+  label: 'Salesforce Integration settings'
+  mapping:
+    consumer_key:
+      type: string
+      label: 'Client ID'
+    consumer_secret:
+      type: string
+      label: 'Client secret'
+    token_url:
+      type: string
+      label: 'Token URL'
+    oauth_scope:
+      type: string
+      label: 'OAuth scope'
+    enable_user_sync:
+      type: boolean
+      label: 'Enable user synchronization'
+    enable_custom_sync:
+      type: boolean
+      label: 'Enable custom data synchronization'
+    batch_size:
+      type: integer
+      label: 'Batch size'
+    mappings:
+      type: string
+      label: 'Custom mappings'
+    use_key_service:
+      type: boolean
+      label: 'Use Drupal Key service for credentials'
+    key_id:
+      type: string
+      label: 'Key ID'

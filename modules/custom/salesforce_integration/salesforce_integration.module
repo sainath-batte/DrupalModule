@@ -1,0 +1,62 @@
+<?php
+
+/**
+ * @file
+ * Main module file for Salesforce Integration.
+ */
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Messenger\MessengerInterface;
+use Drupal\user\UserInterface;
+
+/**
+ * Implements hook_cron().
+ */
+function salesforce_integration_cron() {
+  $service = \Drupal::service('salesforce_integration.sync');
+  $service->runBatchSync();
+}
+
+/**
+ * Implements hook_user_insert().
+ */
+function salesforce_integration_user_insert(UserInterface $user) {
+  $service = \Drupal::service('salesforce_integration.sync');
+  $service->invokeMappingHooks('user', ['id' => $user->id(), 'email' => $user->getEmail()]);
+}
+
+/**
+ * Implements hook_entity_insert().
+ */
+function salesforce_integration_entity_insert(EntityInterface $entity) {
+  $service = \Drupal::service('salesforce_integration.sync');
+  $service->invokeMappingHooks($entity->getEntityTypeId(), $entity->toArray());
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function salesforce_integration_form_user_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $form['actions']['submit']['#value'] = t('Save user and sync');
+}
+
+/**
+ * Implements hook_help().
+ */
+function salesforce_integration_help($route_name, \Drupal\Core\Routing\RouteMatchInterface $route_match) {
+  if ($route_name === 'salesforce_integration.settings_form') {
+    return '<p>' . t('Configure your Salesforce OAuth2 connection and define mapping rules for synchronization.') . '</p>';
+  }
+}
+
+/**
+ * Implements hook_salesforce_integration_map().
+ */
+function salesforce_integration_salesforce_integration_map($entity_type, array $entity) {
+  return [
+    'entity_type' => $entity_type,
+    'entity' => $entity,
+    'source' => 'default',
+  ];
+}

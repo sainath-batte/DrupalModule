@@ -1,0 +1,4 @@
+services:
+  salesforce_integration.sync:
+    class: Drupal\salesforce_integration\Service\SalesforceIntegrationService
+    arguments: ['@config.factory', '@logger.factory', '@entity_type.manager', '@http_client', '@module_handler', '@key.repository']

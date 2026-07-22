@@ -1,0 +1,13 @@
+salesforce_integration.settings:
+  title: 'Salesforce Integration'
+  description: 'Configure OAuth2 credentials, mappings, and sync behavior.'
+  route_name: salesforce_integration.settings_form
+  parent: system.admin_config_services
+  weight: 100
+
+salesforce_integration.report:
+  title: 'Salesforce Integration reports'
+  description: 'View recent sync and API activity.'
+  route_name: salesforce_integration.report
+  parent: system.admin_reports
+  weight: 100

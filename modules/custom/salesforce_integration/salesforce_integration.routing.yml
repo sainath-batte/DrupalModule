@@ -1,0 +1,15 @@
+salesforce_integration.settings_form:
+  path: '/admin/config/services/salesforce-integration'
+  defaults:
+    _form: '\Drupal\salesforce_integration\Form\SalesforceIntegrationSettingsForm'
+    _title: 'Salesforce Integration'
+  requirements:
+    _permission: 'administer salesforce integration'
+
+salesforce_integration.report:
+  path: '/admin/reports/salesforce-integration'
+  defaults:
+    _controller: '\Drupal\salesforce_integration\Controller\SalesforceIntegrationReportController::report'
+    _title: 'Salesforce Integration reports'
+  requirements:
+    _permission: 'view salesforce integration reports'

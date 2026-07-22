@@ -1,0 +1,9 @@
+name: Salesforce Integration
+type: module
+description: Connects Drupal to Salesforce via OAuth2 with sync, logging, and extensible mapping support.
+core_version_requirement: ^10 || ^11
+package: Custom
+dependencies:
+  - drupal:system
+  - drupal:key
+configure: salesforce_integration.settings_form
